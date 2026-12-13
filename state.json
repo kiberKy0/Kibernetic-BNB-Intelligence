@@ -1618,7 +1618,8 @@
     {
       "oracle": {
         "scenario": null,
-        "band": 1.5293909371997683
+        "band": 1.5293909371997683,
+        "actual": "up"
       },
       "t": 1796976000000,
       "issuedAt": 1796984094902,
@@ -1626,14 +1627,15 @@
       "entry": 437.28,
       "probabilityUp": 0.5,
       "baseline": 0.5089285714285714,
-      "actual": null,
+      "actual": 1,
       "validation": {
         "n": 50,
         "challenger": 0.26930503472223555,
         "incumbent": 0.25,
         "baselineLoss": 0.250436862244898,
         "promoted": false
-      }
+      },
+      "settledAt": 1797120463659
     },
     {
       "oracle": {
@@ -1652,6 +1654,26 @@
         "challenger": 0.2876775831096344,
         "incumbent": 0.25,
         "baselineLoss": 0.25186543367346936,
+        "promoted": false
+      }
+    },
+    {
+      "oracle": {
+        "scenario": null,
+        "band": 1.2910846160358687
+      },
+      "t": 1797120000000,
+      "issuedAt": 1797120463659,
+      "due": 1797206400000,
+      "entry": 449.78,
+      "probabilityUp": 0.5,
+      "baseline": 0.5982142857142857,
+      "actual": null,
+      "validation": {
+        "n": 50,
+        "challenger": 0.26534603309941684,
+        "incumbent": 0.25,
+        "baselineLoss": 0.26750318877551005,
         "promoted": false
       }
     }
