@@ -1982,6 +1982,26 @@
         "baselineLoss": 0.26653061224489827,
         "promoted": false
       }
+    },
+    {
+      "oracle": {
+        "scenario": null,
+        "band": 1.3892811848383997
+      },
+      "t": 1797696000000,
+      "issuedAt": 1797709811456,
+      "due": 1797782400000,
+      "entry": 455.9,
+      "probabilityUp": 0.5,
+      "baseline": 0.5267857142857143,
+      "actual": null,
+      "validation": {
+        "n": 50,
+        "challenger": 0.2863183099653137,
+        "incumbent": 0.25,
+        "baselineLoss": 0.25714604591836726,
+        "promoted": false
+      }
     }
   ]
 }
