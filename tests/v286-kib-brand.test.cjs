@@ -9,7 +9,8 @@ test('Kiber and scanner are mounted in production boot, with Kiber after scanner
 test('Kiber probes Gemini, retains a rule-based fallback and cannot sign transactions',()=>{
  const q=fs.readFileSync(path.join(root,'kiber-assistant.js'),'utf8');
  assert.match(q,/\/api\/kiber\?provider=1/);
- assert.match(q,/Gli scambi reali non sono ancora attivi/i);\n assert.match(q,/per quelli non firmerò né invierò ordini/i);
+ assert.match(q,/Gli scambi reali non sono ancora attivi/i);
+ assert.match(q,/per quelli non firmerò né invierò ordini/i);
  assert.match(q,/Modalità locale a regole/i);
  assert.doesNotMatch(q,/OPENAI_API_KEY|process\.env|sk-proj/);
 });
