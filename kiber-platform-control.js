@@ -9,9 +9,9 @@ function match(raw){
  const q=normalize(raw);
  if(!q||q.length>280)return null;
 
- // Comandi operativi whitelisted: mai interpretare testo IA come permesso di firmare.
+ // Azioni locali whitelist. Il testo in chat non concede permessi finanziari.
  if(/^(?:apri|mostra|configura|visualizza|fammi vedere|vai (?:a|su|alla|al))\b.*\b(?:auto\s*swap|bot bnb|automazione bnb|rotazione automatica)\b/.test(q))return{kind:'autoswap-open'};
- if(/^(?:stato|status|controlla|verifica|dimmi|come va|cosa fa)\b.*\b(?:auto\s*swap|bot bnb|automazione bnb|scambi automatici)\b/.test(q))return{kind:'autoswap-status'};
+ if(/^(?:stato|status|controlla|verifica|dimmi|come va|cosa fa)\b.*\b(?:auto\s*swap|bot(?: bnb)?|automazione bnb|scambi automatici)\b/.test(q))return{kind:'autoswap-status'};
  if(/^(?:collega|connetti)\b.*\b(?:metamask|wallet|portafoglio)\b/.test(q))return{kind:'wallet-connect'};
  if(/^(?:mostra|apri|visualizza|controlla|aggiorna|leggi)\b.*\b(?:saldo|metamask|wallet|portafoglio)\b/.test(q))return{kind:'wallet-open'};
  if(/^(?:pausa|sospendi|ferma|blocca|riprendi|attiva|avvia)\b.*\b(?:bot|auto\s*swap|automazione|scambi automatici|strategia)\b/.test(q))return{kind:'autoswap-control-request'};
@@ -80,7 +80,14 @@ function autoSwapStatus(){
   p=core?.configure(raw||{});
   if(p)issues=core.validate(p).issues||[];
  }catch{issues=['Impossibile leggere le istruzioni locali.']}
- const text=p?'Budget configurato 
+ const text=p?'Budget configurato $'+p.maxCapitalUsd+', massimo per swap $'+p.maxPerSwapUsd+
+  ', stop giornaliero $'+p.maxDailyLossUsd+'. Contratti ammessi: '+p.allowedTokenAddresses.length+'.':'Modulo policy non caricato.';
+ return 'AutoSwap BNB: SOLO SIMULAZIONE. Nessun motore di esecuzione H24 collegato e nessuna autorizzazione di spesa MetaMask attiva.\n'+
+  text+(issues.length?'\nRegole incomplete: '+issues.slice(0,4).join(' '):'\nRegole locali valide per la simulazione.')+
+  '\nLe impostazioni non possono firmare o inviare transazioni.';
+}
+
+function execute(cmd){
  if(!cmd)return{handled:false};
 
  if(cmd.kind==='autoswap-open'){
@@ -136,98 +143,4 @@ function autoSwapStatus(){
  return{handled:false};
 }
 window.KiberPlatformControl=Object.freeze({match,execute,version:'1.1',readonly:true});
-})();+p.maxCapitalUsd+', massimo per swap 
- if(!cmd)return{handled:false};
- if(cmd.kind==='blocked')return{handled:true,closeChat:false,message:'Comando non eseguito: acquisti, vendite, trasferimenti e scommesse non sono abilitati al controllo vocale.'};
- if(cmd.kind==='code-update')return{handled:true,closeChat:false,message:'Posso aiutarti a progettare aggiornamenti del software, ma non pubblico modifiche tramite comandi vocali. Servono accesso verificato del proprietario, test e conferma esplicita.'};
- if(cmd.kind==='help')return{handled:true,closeChat:false,message:'Puoi dire: «Kiber apri scanner», «aggiorna scanner», «mostra monitorati», «apri settori», «apri notizie», «apri mercato», «mostra il grafico», «cerca token CAKE». Per gli aggiornamenti del codice serve approvazione del proprietario.'};
- if(cmd.kind==='section'){
-   const ok=show(cmd.section);
-   const labels={scanner:'Scanner FREE',watch:'Token monitorati',news:'Notizie',sectors:'Settori',macro:'Macro e SEC',chart:'Grafico',lab:'Analisi',market:'Mercato',kiber:'Kiber'};
-   return{handled:true,closeChat:false,message:ok?'Ho aperto '+labels[cmd.section]+'.':'Questa sezione non è disponibile nella schermata corrente.'};
- }
- if(cmd.kind==='refresh-scanner'){
-   const b=$('freeScanRefresh');if(!b)return{handled:true,message:'Lo scanner non è disponibile in questa schermata.',closeChat:false};
-   const wasBusy=b.disabled;show('scanner');if(!b.disabled)b.click();
-   return{handled:true,closeChat:false,message:wasBusy?'Lo scanner è già in aggiornamento.':'Ho richiesto un aggiornamento dello scanner. Controlla l’orario dei dati per verificare la freschezza.'};
- }
- if(cmd.kind==='refresh-data'){
-   const refresh=$('freeScanRefresh');let done=0;
-   if(refresh&&!refresh.disabled){refresh.click();done++}
-   const active=document.querySelector('[data-v269-days].active');if(active){active.click();done++}
-   return{handled:true,closeChat:false,message:done?'Ho richiesto l’aggiornamento dei dati disponibili. Le fonti possono avere cache o limiti di frequenza.':'Nessun aggiornamento manuale disponibile qui. Le quotazioni vengono ricaricate dalle funzioni della piattaforma quando previsto.'};
- }
- if(cmd.kind==='search-token'){
-   const field=$('tokenSearch'),btn=$('searchBtn');if(!field||!btn)return{handled:true,closeChat:false,message:'La ricerca dei token non è disponibile in questa schermata.'};
-   field.value=cmd.value;btn.click();
-   return{handled:true,closeChat:false,message:'Ho avviato la ricerca di '+cmd.value+'. Verifica i risultati e l’indirizzo del contratto prima di interpretarli.'};
- }
- return{handled:false};
-}
-window.KiberPlatformControl=Object.freeze({match,execute,version:'1.0',readonly:true});
-})();+p.maxPerSwapUsd+
-  ', stop giornaliero 
- if(!cmd)return{handled:false};
- if(cmd.kind==='blocked')return{handled:true,closeChat:false,message:'Comando non eseguito: acquisti, vendite, trasferimenti e scommesse non sono abilitati al controllo vocale.'};
- if(cmd.kind==='code-update')return{handled:true,closeChat:false,message:'Posso aiutarti a progettare aggiornamenti del software, ma non pubblico modifiche tramite comandi vocali. Servono accesso verificato del proprietario, test e conferma esplicita.'};
- if(cmd.kind==='help')return{handled:true,closeChat:false,message:'Puoi dire: «Kiber apri scanner», «aggiorna scanner», «mostra monitorati», «apri settori», «apri notizie», «apri mercato», «mostra il grafico», «cerca token CAKE». Per gli aggiornamenti del codice serve approvazione del proprietario.'};
- if(cmd.kind==='section'){
-   const ok=show(cmd.section);
-   const labels={scanner:'Scanner FREE',watch:'Token monitorati',news:'Notizie',sectors:'Settori',macro:'Macro e SEC',chart:'Grafico',lab:'Analisi',market:'Mercato',kiber:'Kiber'};
-   return{handled:true,closeChat:false,message:ok?'Ho aperto '+labels[cmd.section]+'.':'Questa sezione non è disponibile nella schermata corrente.'};
- }
- if(cmd.kind==='refresh-scanner'){
-   const b=$('freeScanRefresh');if(!b)return{handled:true,message:'Lo scanner non è disponibile in questa schermata.',closeChat:false};
-   const wasBusy=b.disabled;show('scanner');if(!b.disabled)b.click();
-   return{handled:true,closeChat:false,message:wasBusy?'Lo scanner è già in aggiornamento.':'Ho richiesto un aggiornamento dello scanner. Controlla l’orario dei dati per verificare la freschezza.'};
- }
- if(cmd.kind==='refresh-data'){
-   const refresh=$('freeScanRefresh');let done=0;
-   if(refresh&&!refresh.disabled){refresh.click();done++}
-   const active=document.querySelector('[data-v269-days].active');if(active){active.click();done++}
-   return{handled:true,closeChat:false,message:done?'Ho richiesto l’aggiornamento dei dati disponibili. Le fonti possono avere cache o limiti di frequenza.':'Nessun aggiornamento manuale disponibile qui. Le quotazioni vengono ricaricate dalle funzioni della piattaforma quando previsto.'};
- }
- if(cmd.kind==='search-token'){
-   const field=$('tokenSearch'),btn=$('searchBtn');if(!field||!btn)return{handled:true,closeChat:false,message:'La ricerca dei token non è disponibile in questa schermata.'};
-   field.value=cmd.value;btn.click();
-   return{handled:true,closeChat:false,message:'Ho avviato la ricerca di '+cmd.value+'. Verifica i risultati e l’indirizzo del contratto prima di interpretarli.'};
- }
- return{handled:false};
-}
-window.KiberPlatformControl=Object.freeze({match,execute,version:'1.0',readonly:true});
-})();+p.maxDailyLossUsd+'. Contratti ammessi: '+p.allowedTokenAddresses.length+'.':'Modulo policy non caricato.';
- return 'AutoSwap BNB: SOLO SIMULAZIONE. Nessun motore di esecuzione H24 collegato e nessuna autorizzazione di spesa MetaMask attiva.\n'+
-  text+(issues.length?'\nRegole incomplete: '+issues.slice(0,4).join(' '):'\nRegole locali valide per la simulazione.')+
-  '\nLe impostazioni non possono firmare o inviare transazioni.';
-}
-
-function execute(cmd){
- if(!cmd)return{handled:false};
- if(cmd.kind==='blocked')return{handled:true,closeChat:false,message:'Comando non eseguito: acquisti, vendite, trasferimenti e scommesse non sono abilitati al controllo vocale.'};
- if(cmd.kind==='code-update')return{handled:true,closeChat:false,message:'Posso aiutarti a progettare aggiornamenti del software, ma non pubblico modifiche tramite comandi vocali. Servono accesso verificato del proprietario, test e conferma esplicita.'};
- if(cmd.kind==='help')return{handled:true,closeChat:false,message:'Puoi dire: «Kiber apri scanner», «aggiorna scanner», «mostra monitorati», «apri settori», «apri notizie», «apri mercato», «mostra il grafico», «cerca token CAKE». Per gli aggiornamenti del codice serve approvazione del proprietario.'};
- if(cmd.kind==='section'){
-   const ok=show(cmd.section);
-   const labels={scanner:'Scanner FREE',watch:'Token monitorati',news:'Notizie',sectors:'Settori',macro:'Macro e SEC',chart:'Grafico',lab:'Analisi',market:'Mercato',kiber:'Kiber'};
-   return{handled:true,closeChat:false,message:ok?'Ho aperto '+labels[cmd.section]+'.':'Questa sezione non è disponibile nella schermata corrente.'};
- }
- if(cmd.kind==='refresh-scanner'){
-   const b=$('freeScanRefresh');if(!b)return{handled:true,message:'Lo scanner non è disponibile in questa schermata.',closeChat:false};
-   const wasBusy=b.disabled;show('scanner');if(!b.disabled)b.click();
-   return{handled:true,closeChat:false,message:wasBusy?'Lo scanner è già in aggiornamento.':'Ho richiesto un aggiornamento dello scanner. Controlla l’orario dei dati per verificare la freschezza.'};
- }
- if(cmd.kind==='refresh-data'){
-   const refresh=$('freeScanRefresh');let done=0;
-   if(refresh&&!refresh.disabled){refresh.click();done++}
-   const active=document.querySelector('[data-v269-days].active');if(active){active.click();done++}
-   return{handled:true,closeChat:false,message:done?'Ho richiesto l’aggiornamento dei dati disponibili. Le fonti possono avere cache o limiti di frequenza.':'Nessun aggiornamento manuale disponibile qui. Le quotazioni vengono ricaricate dalle funzioni della piattaforma quando previsto.'};
- }
- if(cmd.kind==='search-token'){
-   const field=$('tokenSearch'),btn=$('searchBtn');if(!field||!btn)return{handled:true,closeChat:false,message:'La ricerca dei token non è disponibile in questa schermata.'};
-   field.value=cmd.value;btn.click();
-   return{handled:true,closeChat:false,message:'Ho avviato la ricerca di '+cmd.value+'. Verifica i risultati e l’indirizzo del contratto prima di interpretarli.'};
- }
- return{handled:false};
-}
-window.KiberPlatformControl=Object.freeze({match,execute,version:'1.0',readonly:true});
 })();
