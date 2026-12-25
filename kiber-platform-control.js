@@ -16,6 +16,7 @@ function match(raw){
  if(/^(?:mostra|apri|visualizza|controlla|aggiorna|leggi)\b.*\b(?:saldo|metamask|wallet|portafoglio)\b/.test(q))return{kind:'wallet-open'};
  if(/^(?:pausa|sospendi|ferma|blocca|riprendi|attiva|avvia)\b.*\b(?:bot|auto\s*swap|automazione|scambi automatici|strategia)\b/.test(q))return{kind:'autoswap-control-request'};
  if(/^(?:simula|prepara|esegui|fai|scambia|converti|compra|acquista|vendi|liquida)\b.*\b(?:swap|bnb|usdc|token|coin|moneta|scambio|operazione)\b/.test(q))return{kind:'autoswap-trade-request'};
+ if(/^(?:compra|acquista|vendi|scambia|converti|liquida)\b/.test(q))return{kind:'autoswap-trade-request'};
  if(blocked.test(q))return{kind:'blocked'};
  if(/^(?:aggiorna|modifica|cambia|pubblica|distribuisci|deploy|riscrivi|correggi)\b.*\b(?:codice|sito|piattaforma|software|progetto|versione|app)\b/.test(q)||/\b(?:autoaggiornati|autoprogrammati)\b/.test(q))return{kind:'code-update'};
  if(/^(?:quali|che|dimmi|elenca|mostrami)\s+(?:comandi|istruzioni)\b|^(?:aiuto comandi|comandi vocali|help comandi)$/.test(q))return{kind:'help'};
