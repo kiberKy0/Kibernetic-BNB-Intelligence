@@ -42,6 +42,11 @@ test('buy request never sends a transaction or returns a success receipt',()=>{
  const e=env();const cmd=e.control.match('compra 12 dollari in BNB');assert.equal(cmd.kind,'autoswap-trade-request');
  const result=e.control.execute(cmd);assert.equal(result.handled,true);assert.match(result.message,/NON ho inviato ordini/);assert.equal(e.panel.open,true);
 });
+test('named token buys are treated as swap intents, not cloud explanations',()=>{
+ const e=env();const cmd=e.control.match('compra 12 dollari in SKYAI');
+ assert.equal(cmd.kind,'autoswap-trade-request');const out=e.control.execute(cmd);
+ assert.match(out.message,/NON ho inviato ordini/);assert.equal(e.panel.open,true);
+});
 test('live activation command cannot enable the bot',()=>{
  const e=env();const cmd=e.control.match('avvia il bot');assert.equal(cmd.kind,'autoswap-control-request');
  const res=e.control.execute(cmd);assert.match(res.message,/Non ho avviato/);
